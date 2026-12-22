@@ -1,4 +1,4 @@
-ARG BASE_IMAGE=php:8.4-fpm-alpine
+ARG BASE_IMAGE=php:8.4.29-fpm-alpine@sha256:d17ceb771c11fd5d5afa8c5a520224a0dc21fa9ed86800e5d7d0b5dd53305a8f
 
 # =========================
 #  Builder stage
@@ -40,6 +40,9 @@ RUN composer install --no-dev --optimize-autoloader \
     && composer clear-cache
 # Remove dev dependencies for better scout rating
 RUN rm -rf web/core/modules/package_manager/tests/*
+# The site is installed with scripts/start.sh (drush), never in the browser. The
+# web installer is attack surface only (SA-CORE-2026-017, SA-CORE-2026-019).
+RUN rm -f web/core/install.php
 
 # =========================
 #  Production stage
