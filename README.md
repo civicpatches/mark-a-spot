@@ -5,7 +5,7 @@
   <h3>Open-Source Civic Issue Tracking and Open311 Platform for Drupal 11</h3>
 </div>
 
-[![Docker Image CI](https://github.com/markaspot/mark-a-spot/actions/workflows/docker-image.yml/badge.svg)](https://github.com/markaspot/mark-a-spot/actions/workflows/docker-image.yml)
+[![Docker Image CI](https://github.com/civicpatches/mark-a-spot/actions/workflows/docker-image.yml/badge.svg)](https://github.com/civicpatches/mark-a-spot/actions/workflows/docker-image.yml)
 [![License: GPL v2+](https://img.shields.io/badge/License-GPL%20v2%2B-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)
 [![Drupal: 11](https://img.shields.io/badge/Drupal-11-brightgreen.svg)](https://www.drupal.org/project/markaspot)
 
@@ -102,7 +102,7 @@ Install one (or both) of the following toolchains before you begin:
 **Quick start (DDEV)** *(requires DDEV to be installed first)*
 
 ```bash
-git clone https://github.com/markaspot/mark-a-spot.git
+git clone https://github.com/civicpatches/mark-a-spot.git
 cd mark-a-spot
 ddev start
 ddev composer install
@@ -199,7 +199,7 @@ The default install ships **without** the analytical modules (`markaspot_vision`
 
 1. Clone this repository (if you haven't already):
     ```bash
-    git clone https://github.com/markaspot/mark-a-spot.git
+    git clone https://github.com/civicpatches/mark-a-spot.git
     cd mark-a-spot
     ```
 
@@ -247,8 +247,8 @@ Mark-a-Spot implements the [Open311 GeoReport v2](https://wiki.open311.org/GeoRe
 
 Contributions are welcome! Please feel free to submit issues and pull requests.
 
-- **Issues**: [GitHub Issues](https://github.com/markaspot/mark-a-spot/issues)
-- **Profile**: [markaspot/markaspot](https://github.com/markaspot/markaspot)
+- **Issues**: [GitHub Issues](https://github.com/civicpatches/mark-a-spot/issues)
+- **Profile**: [civicpatches/markaspot](https://github.com/civicpatches/markaspot)
 
 ## License
 
