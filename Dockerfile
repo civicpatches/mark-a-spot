@@ -18,11 +18,12 @@ RUN apk add --no-cache \
         freetype-dev \
         libjpeg-turbo-dev \
         libpng-dev \
+        libwebp-dev \
         oniguruma-dev \
         libxml2-dev \
         jq \
         ${PHPIZE_DEPS} \
-    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
     && docker-php-ext-install -j"$(nproc)" \
         gd \
         zip \
@@ -56,6 +57,7 @@ RUN apk update && apk upgrade --no-cache \
          freetype-dev \
          libjpeg-turbo-dev \
          libpng-dev \
+         libwebp-dev \
          oniguruma-dev \
          libxml2-dev \
          git \
@@ -63,7 +65,7 @@ RUN apk update && apk upgrade --no-cache \
          mariadb-client \
          jq \
          ${PHPIZE_DEPS} \
-    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
     && docker-php-ext-install -j"$(nproc)" \
          gd \
          zip \
