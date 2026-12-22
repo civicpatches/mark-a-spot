@@ -3,6 +3,22 @@ services:
     container_name: "ddev-${DDEV_SITENAME}-markaspot-ui-docker-hub"
     image: ${MARKASPOT_UI_BASE_IMAGE:-markaspot/markaspot-ui-base:v2.0.0}
     working_dir: /app
+    # The API key only exists after scripts/start.sh has run. Until then serve a
+    # hint instead of letting the frontend exit, which would fail 'ddev start'.
+    command:
+      - node
+      - -e
+      - |
+        if (process.env.GEOREPORT_API_KEY) {
+          require('/app/docker-entrypoint.js');
+        } else {
+          const hint = 'Mark-a-Spot is not installed yet. Run scripts/start.sh in the web container, then ddev restart.';
+          console.log(hint);
+          require('http').createServer((req, res) => {
+            res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8' });
+            res.end(hint + '\n');
+          }).listen(3000, '0.0.0.0');
+        }
     restart: unless-stopped
     # Adding external_links allows connections to `https://example.ddev.site`,
     # which then can go through `ddev-router`

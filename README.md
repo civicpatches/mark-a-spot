@@ -114,6 +114,8 @@ ddev restart
 
 The final `ddev restart` lets the frontend container pick up the API key that the installer generates.
 
+Mails are caught by Mailpit in DDEV (`ddev mailpit`). The runtime image takes its mail settings from the environment and does not deliver real mail by default: set `MARKASPOT_MAIL_MODE=production`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` and `SMTP_FROM`. These values override the SMTP settings in the Drupal administration.
+
 After installation, access:
 - **Backend (Drupal):** https://mark-a-spot.ddev.site
 - **Frontend (UI):** https://mark-a-spot.ddev.site:8040
@@ -133,7 +135,7 @@ After installation, access:
 
 ### Installer flags (all environments)
 
-- `-y` Autopilot: uses default New York coordinates/locale and skips prompts.
+- `-y` Autopilot: installs Cologne (`de_DE`) and skips prompts. Set `CITY`, `COUNTRY` and `LOCALE` before launching the installer to use another place.
 - `-t` Drupal translation import: installs language packs from `translations/`.
 - `-a` AI translation: runs `ai-translate.sh` to translate default content (needs `OPENAI_API_KEY`).
 - Combine as needed, e.g. `./scripts/start.sh -t -a` for a multilingual build.
