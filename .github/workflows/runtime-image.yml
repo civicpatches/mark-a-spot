@@ -4,10 +4,12 @@ on:
   pull_request:
     paths:
       - .dockerignore
+      - Dockerfile
       - Dockerfile.runtime
       - Dockerfile.runtime-nginx
       - composer.json
       - composer.lock
+      - conf/default.settings.append.php.txt
       - config/**
       - docker/runtime/**
       - patches/**
@@ -27,6 +29,7 @@ on:
       - Dockerfile.runtime-nginx
       - composer.json
       - composer.lock
+      - conf/default.settings.append.php.txt
       - config/**
       - docker/runtime/**
       - patches/**

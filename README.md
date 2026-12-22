@@ -125,7 +125,7 @@ After installation, access:
 
 > The installer always drops and recreates the Drupal database. Back up any local work before rerunning it.
 
-> Report photos need Drupal's private file system. The installer sets it up. An existing installation needs this line in `web/sites/default/settings.php` before you update, with a path that PHP can write to and that is not below `web/`:
+> Photos imported through the GeoReport API need Drupal's private file system. A new installation is set up for it. In an existing installation, check `web/sites/default/settings.php` before you update. If `file_private_path` is already set, keep it: changing the path hides the files stored there. If it is not set, add this line with a path that PHP can write to and that is not below `web/`, then run `drush cr`:
 >
 > ```php
 > $settings['file_private_path'] = '../private';
