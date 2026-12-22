@@ -125,6 +125,12 @@ After installation, access:
 
 > The installer always drops and recreates the Drupal database. Back up any local work before rerunning it.
 
+> Report photos need Drupal's private file system. The installer sets it up. An existing installation needs this line in `web/sites/default/settings.php` before you update, with a path that PHP can write to and that is not below `web/`:
+>
+> ```php
+> $settings['file_private_path'] = '../private';
+> ```
+
 ### Installer flags (all environments)
 
 - `-y` Autopilot: uses default New York coordinates/locale and skips prompts.

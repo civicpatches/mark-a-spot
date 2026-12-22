@@ -105,6 +105,11 @@
             "initial": {
                 ".editorconfig": "../.editorconfig",
                 ".gitattributes": "../.gitattributes"
+            },
+            "file-mapping": {
+                "[web-root]/sites/default/default.settings.php": {
+                    "append": "conf/default.settings.append.php.txt"
+                }
             }
         },
         "installer-types": [

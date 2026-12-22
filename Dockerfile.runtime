@@ -45,6 +45,7 @@ WORKDIR /app/data
 
 COPY composer.json composer.lock ./
 COPY patches ./patches
+COPY conf/default.settings.append.php.txt ./conf/
 RUN composer install \
     --no-dev \
     --no-interaction \
