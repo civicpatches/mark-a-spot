@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-ARG PHP_IMAGE=php:8.4.28-fpm-alpine@sha256:1c3d5f8dd7f56ae38dfaf33934c7d5f326d5291b611df1e3ea18a332d8ef9407
+ARG PHP_IMAGE=php:8.4.29-fpm-alpine@sha256:d17ceb771c11fd5d5afa8c5a520224a0dc21fa9ed86800e5d7d0b5dd53305a8f
 ARG COMPOSER_IMAGE=composer:2.10.1@sha256:7725eb4545c438629ae8bde3ef0bb9a5038ef566126ad878442a69007242d267
 ARG REDIS_VERSION=6.3.0
 # phpredis comes from the GitHub release tarball with a pinned checksum:
@@ -97,10 +97,10 @@ COPY --from=builder /app/data /app/data
 COPY docker/runtime/settings.php /app/data/web/sites/default/settings.php
 COPY docker/runtime/docker-entrypoint.sh /usr/local/bin/markaspot-entrypoint
 
-# session.upload_progress.enabled=0 is the mitigation PHP recommends for
-# CVE-2026-115560 (no patched release yet). Drupal's upload progress bar uses
-# the PECL uploadprogress extension, not session upload progress, so turning
-# it off changes nothing for the application.
+# session.upload_progress.enabled=0 is the mitigation PHP recommended for
+# CVE-2026-115560 (fixed in 8.4.28) and stays as defence in depth. Drupal's
+# upload progress bar uses the PECL uploadprogress extension, not session
+# upload progress, so turning it off changes nothing for the application.
 RUN chmod 0755 /usr/local/bin/markaspot-entrypoint \
     && mkdir -p \
         /app/data/private \
