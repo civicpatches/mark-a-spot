@@ -52,7 +52,7 @@ This updates the existing single `jur` Group when one is present. If no `jur` Gr
    ```bash
    cat >> .ddev/.env <<'EOF'
    JURISDICTION_ID=GROUP_ID
-   MARKASPOT_UI_BASE_IMAGE=markaspot/markaspot-ui-base:v2.0.0
+   MARKASPOT_UI_BASE_IMAGE=markaspot/markaspot-ui-base:v2.156.0
    EOF
    ```
 
