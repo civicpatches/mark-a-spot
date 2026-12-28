@@ -4,10 +4,12 @@ on:
   pull_request:
     paths:
       - .dockerignore
+      - Dockerfile
       - Dockerfile.runtime
       - Dockerfile.runtime-nginx
       - composer.json
       - composer.lock
+      - conf/default.settings.append.php.txt
       - config/**
       - docker/runtime/**
       - patches/**
@@ -27,6 +29,7 @@ on:
       - Dockerfile.runtime-nginx
       - composer.json
       - composer.lock
+      - conf/default.settings.append.php.txt
       - config/**
       - docker/runtime/**
       - patches/**
@@ -56,13 +59,13 @@ jobs:
         with:
           persist-credentials: false
       - name: Check PHP syntax
-        run: docker run --rm -i php:8.4-fpm-alpine@sha256:5992f8b7433fe7fa96dfbf67746c86d6c41bc91e686eac38fe531c72a02e40e4 php -l /dev/stdin < docker/runtime/settings.php
+        run: docker run --rm -i php:8.4.29-fpm-alpine@sha256:d17ceb771c11fd5d5afa8c5a520224a0dc21fa9ed86800e5d7d0b5dd53305a8f php -l /dev/stdin < docker/runtime/settings.php
       - name: Check Mark-a-Spot runtime contract
         run: SKIP_PHP_LINT=1 ./scripts/check-runtime-images.sh
       - name: Test runtime entrypoint loops with dash
         run: sh scripts/test-runtime-entrypoint.sh
       - name: Test runtime entrypoint loops with BusyBox ash
-        run: docker run --rm --user 1000:1000 --network none --volume "$PWD:/src:ro" --workdir /src php:8.4-fpm-alpine@sha256:5992f8b7433fe7fa96dfbf67746c86d6c41bc91e686eac38fe531c72a02e40e4 sh scripts/test-runtime-entrypoint.sh
+        run: docker run --rm --user 1000:1000 --network none --volume "$PWD:/src:ro" --workdir /src php:8.4.29-fpm-alpine@sha256:d17ceb771c11fd5d5afa8c5a520224a0dc21fa9ed86800e5d7d0b5dd53305a8f sh scripts/test-runtime-entrypoint.sh
 
   pr_images:
     if: github.event_name == 'pull_request'

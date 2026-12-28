@@ -5,7 +5,7 @@
   <h3>Open-Source Civic Issue Tracking and Open311 Platform for Drupal 11</h3>
 </div>
 
-[![Docker Image CI](https://github.com/markaspot/mark-a-spot/actions/workflows/docker-image.yml/badge.svg)](https://github.com/markaspot/mark-a-spot/actions/workflows/docker-image.yml)
+[![Docker Image CI](https://github.com/civicpatches/mark-a-spot/actions/workflows/docker-image.yml/badge.svg)](https://github.com/civicpatches/mark-a-spot/actions/workflows/docker-image.yml)
 [![License: GPL v2+](https://img.shields.io/badge/License-GPL%20v2%2B-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)
 [![Drupal: 11](https://img.shields.io/badge/Drupal-11-brightgreen.svg)](https://www.drupal.org/project/markaspot)
 
@@ -102,7 +102,7 @@ Install one (or both) of the following toolchains before you begin:
 **Quick start (DDEV)** *(requires DDEV to be installed first)*
 
 ```bash
-git clone https://github.com/markaspot/mark-a-spot.git
+git clone https://github.com/civicpatches/mark-a-spot.git
 cd mark-a-spot
 ddev start
 ddev composer install
@@ -113,6 +113,8 @@ ddev restart
 ```
 
 The final `ddev restart` lets the frontend container pick up the API key that the installer generates.
+
+Mails are caught by Mailpit in DDEV (`ddev mailpit`). The runtime image takes its mail settings from the environment and does not deliver real mail by default: set `MARKASPOT_MAIL_MODE=production`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` and `SMTP_FROM`. These values override the SMTP settings in the Drupal administration.
 
 After installation, access:
 - **Backend (Drupal):** https://mark-a-spot.ddev.site
@@ -125,9 +127,15 @@ After installation, access:
 
 > The installer always drops and recreates the Drupal database. Back up any local work before rerunning it.
 
+> Photos imported through the GeoReport API need Drupal's private file system. A new installation is set up for it. In an existing installation, check `web/sites/default/settings.php` before you update. If `file_private_path` is already set, keep it: changing the path hides the files stored there. If it is not set, add this line with a path that PHP can write to and that is not below `web/`, then run `drush cr`:
+>
+> ```php
+> $settings['file_private_path'] = '../private';
+> ```
+
 ### Installer flags (all environments)
 
-- `-y` Autopilot: uses default New York coordinates/locale and skips prompts.
+- `-y` Autopilot: installs Cologne (`de_DE`) and skips prompts. Set `CITY`, `COUNTRY` and `LOCALE` before launching the installer to use another place.
 - `-t` Drupal translation import: installs language packs from `translations/`.
 - `-a` AI translation: runs `ai-translate.sh` to translate default content (needs `OPENAI_API_KEY`).
 - Combine as needed, e.g. `./scripts/start.sh -t -a` for a multilingual build.
@@ -193,7 +201,7 @@ The default install ships **without** the analytical modules (`markaspot_vision`
 
 1. Clone this repository (if you haven't already):
     ```bash
-    git clone https://github.com/markaspot/mark-a-spot.git
+    git clone https://github.com/civicpatches/mark-a-spot.git
     cd mark-a-spot
     ```
 
@@ -241,8 +249,8 @@ Mark-a-Spot implements the [Open311 GeoReport v2](https://wiki.open311.org/GeoRe
 
 Contributions are welcome! Please feel free to submit issues and pull requests.
 
-- **Issues**: [GitHub Issues](https://github.com/markaspot/mark-a-spot/issues)
-- **Profile**: [markaspot/markaspot](https://github.com/markaspot/markaspot)
+- **Issues**: [GitHub Issues](https://github.com/civicpatches/mark-a-spot/issues)
+- **Profile**: [civicpatches/markaspot](https://github.com/civicpatches/markaspot)
 
 ## License
 

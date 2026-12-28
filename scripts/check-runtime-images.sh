@@ -36,6 +36,11 @@ grep -qE '^web/sites/default/files/$' .dockerignore
 grep -qE '^config/sync/$' .dockerignore
 grep -qE '^web/sites/\*/settings.prod.php$' .dockerignore
 grep -qE 'COPY docker/runtime/settings.php /app/data/web/sites/default/settings.php' Dockerfile.runtime
+# The profile delivers report photos as WebP derivatives. Without WebP in GD every
+# photo request answers 500 and the frontend shows a placeholder.
+# The classic Dockerfile configures GD in the builder and in the production stage.
+test "$(grep -cE 'configure gd .*--with-webp' Dockerfile)" -eq "$(grep -cE 'configure gd' Dockerfile)"
+grep -qE 'configure gd .*--with-webp' Dockerfile.runtime
 grep -qE 'USER 101:101' Dockerfile.runtime-nginx
 grep -qE 'fastcgi_pass drupal:9000' docker/runtime/nginx.conf
 grep -qE 'log_format safe_access' docker/runtime/nginx.conf

@@ -1,6 +1,6 @@
 publiccodeYmlVersion: 0.4.0
 name: Mark-a-Spot
-url: https://github.com/markaspot/mark-a-spot
+url: https://github.com/civicpatches/mark-a-spot
 landingURL: https://mark-a-spot.com
 softwareVersion: "11.9.2"
 releaseDate: 2026-08-20
@@ -30,9 +30,11 @@ usedBy:
   - City of Munich - LHM München
   - City of Cologne - Stadt Köln
   - City of Bonn - Bundesstadt Bonn
-  - City of Krefeld – Municipal Services (KBK)
-  - City of Duisburg – Public Utilities (Wirtschaftsbetriebe)
+  - City of Krefeld - Municipal Services (KBK)
+  - City of Duisburg - Public Utilities (Wirtschaftsbetriebe)
   - City of Kamp-Lintfort - Stadt Kamp-Lintfort
+  - City of Dorsten - Stadt Dorsten
+  - City of Bleckede - Stadt Bleckede
 developmentStatus: stable
 softwareType: standalone/web
 description:

@@ -1,0 +1,10 @@
+
+/**
+ * Photos imported through the GeoReport API are stored in the private file
+ * system.
+ *
+ * Without this path Drupal has no private:// scheme: these photos end
+ * up below the web root and the GeoReport request list fails. The path is relative
+ * to the web root and must be writable by PHP.
+ */
+$settings['file_private_path'] = '../private';

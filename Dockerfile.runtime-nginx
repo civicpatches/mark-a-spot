@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 
 ARG DRUPAL_IMAGE
-ARG NGINX_IMAGE=nginx:1.30.7-alpine-slim@sha256:8c950211a641ec5b23f265450517001f6bcca533666120ebe36cb4cff3d00a55
+ARG NGINX_IMAGE=nginx:1.30.9-alpine-slim@sha256:2192246648c6f5e77d39051cc572201eca0eb006a4bad0347eeab4768415b682
 FROM ${DRUPAL_IMAGE} AS drupal
 
 RUN mkdir -p /app/data/web/sites/default/files \

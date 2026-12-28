@@ -1,4 +1,4 @@
-ARG BASE_IMAGE=php:8.4-fpm-alpine
+ARG BASE_IMAGE=php:8.4.29-fpm-alpine@sha256:d17ceb771c11fd5d5afa8c5a520224a0dc21fa9ed86800e5d7d0b5dd53305a8f
 
 # =========================
 #  Builder stage
@@ -18,11 +18,12 @@ RUN apk add --no-cache \
         freetype-dev \
         libjpeg-turbo-dev \
         libpng-dev \
+        libwebp-dev \
         oniguruma-dev \
         libxml2-dev \
         jq \
         ${PHPIZE_DEPS} \
-    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
     && docker-php-ext-install -j"$(nproc)" \
         gd \
         zip \
@@ -40,6 +41,9 @@ RUN composer install --no-dev --optimize-autoloader \
     && composer clear-cache
 # Remove dev dependencies for better scout rating
 RUN rm -rf web/core/modules/package_manager/tests/*
+# The site is installed with scripts/start.sh (drush), never in the browser. The
+# web installer is attack surface only (SA-CORE-2026-017, SA-CORE-2026-019).
+RUN rm -f web/core/install.php
 
 # =========================
 #  Production stage
@@ -53,6 +57,7 @@ RUN apk update && apk upgrade --no-cache \
          freetype-dev \
          libjpeg-turbo-dev \
          libpng-dev \
+         libwebp-dev \
          oniguruma-dev \
          libxml2-dev \
          git \
@@ -60,7 +65,7 @@ RUN apk update && apk upgrade --no-cache \
          mariadb-client \
          jq \
          ${PHPIZE_DEPS} \
-    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
     && docker-php-ext-install -j"$(nproc)" \
          gd \
          zip \
