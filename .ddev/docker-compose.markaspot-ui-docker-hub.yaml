@@ -1,7 +1,7 @@
 services:
   markaspot-ui-docker-hub:
     container_name: "ddev-${DDEV_SITENAME}-markaspot-ui-docker-hub"
-    image: ${MARKASPOT_UI_BASE_IMAGE:-markaspot/markaspot-ui-base:v2.0.0}
+    image: ${MARKASPOT_UI_BASE_IMAGE:-markaspot/markaspot-ui-base:v2.156.0}
     working_dir: /app
     # The API key only exists after scripts/start.sh has run. Until then serve a
     # hint instead of letting the frontend exit, which would fail 'ddev start'.
