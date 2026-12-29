@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "994b7b5809bcba7e1f1e0b5814bf9b60",
+    "content-hash": "c63bc7d1d4d9a48e37179bb6c6c7eb89",
     "packages": [
         {
             "name": "anthonymartin/geo-location",
@@ -6282,26 +6282,26 @@
         },
         {
             "name": "egulias/email-validator",
-            "version": "4.0.4",
+            "version": "4.0.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/egulias/EmailValidator.git",
-                "reference": "d42c8731f0624ad6bdc8d3e5e9a4524f68801cfa"
+                "reference": "e5e9c9f956ab8539002cc7c5569f119cd7b599b5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/d42c8731f0624ad6bdc8d3e5e9a4524f68801cfa",
-                "reference": "d42c8731f0624ad6bdc8d3e5e9a4524f68801cfa",
+                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/e5e9c9f956ab8539002cc7c5569f119cd7b599b5",
+                "reference": "e5e9c9f956ab8539002cc7c5569f119cd7b599b5",
                 "shasum": ""
             },
             "require": {
-                "doctrine/lexer": "^2.0 || ^3.0",
+                "doctrine/lexer": "^3.0.3",
                 "php": ">=8.1",
-                "symfony/polyfill-intl-idn": "^1.26"
+                "symfony/polyfill-intl-idn": "^1.43"
             },
             "require-dev": {
-                "phpunit/phpunit": "^10.2",
-                "vimeo/psalm": "^5.12"
+                "phpunit/phpunit": "^10.5.67",
+                "vimeo/psalm": "^5.26.1"
             },
             "suggest": {
                 "ext-intl": "PHP Internationalization Libraries are required to use the SpoofChecking validation"
@@ -6337,7 +6337,7 @@
             ],
             "support": {
                 "issues": "https://github.com/egulias/EmailValidator/issues",
-                "source": "https://github.com/egulias/EmailValidator/tree/4.0.4"
+                "source": "https://github.com/egulias/EmailValidator/tree/4.0.7"
             },
             "funding": [
                 {
@@ -6345,7 +6345,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-03-06T22:45:56+00:00"
+            "time": "2026-12-28T15:37:14+00:00",
+            "published-time": "2026-12-28T15:38:22+00:00"
         },
         {
             "name": "enshrined/svg-sanitize",
@@ -7985,12 +7986,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/civicpatches/markaspot.git",
-                "reference": "d4c5caadffca25e6f7d87c3326a0ae633e52f54b"
+                "reference": "eb54a3cc97283cdbcd6254e032244c7101d51501"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/civicpatches/markaspot/zipball/d4c5caadffca25e6f7d87c3326a0ae633e52f54b",
-                "reference": "d4c5caadffca25e6f7d87c3326a0ae633e52f54b",
+                "url": "https://api.github.com/repos/civicpatches/markaspot/zipball/eb54a3cc97283cdbcd6254e032244c7101d51501",
+                "reference": "eb54a3cc97283cdbcd6254e032244c7101d51501",
                 "shasum": ""
             },
             "require": {
@@ -8093,22 +8094,23 @@
             "homepage": "https://github.com/markaspot/markaspot.git",
             "support": {
                 "issues": "https://github.com/civicpatches/markaspot/issues",
-                "source": "https://github.com/civicpatches/markaspot/tree/11.9.279"
+                "source": "https://github.com/civicpatches/markaspot/tree/11.9.280"
             },
-            "time": "2026-12-27T17:26:36+00:00"
+            "time": "2026-12-28T21:53:28+00:00",
+            "published-time": "2026-12-28T21:53:35+00:00"
         },
         {
             "name": "masterminds/html5",
-            "version": "2.12.0",
+            "version": "2.13.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Masterminds/html5-php.git",
-                "reference": "15e16663bd6f512352209d0e3a789c0a691c0d9b"
+                "reference": "9ee45debb39abe8b56c581c6f2d3e41e330ef4b1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Masterminds/html5-php/zipball/15e16663bd6f512352209d0e3a789c0a691c0d9b",
-                "reference": "15e16663bd6f512352209d0e3a789c0a691c0d9b",
+                "url": "https://api.github.com/repos/Masterminds/html5-php/zipball/9ee45debb39abe8b56c581c6f2d3e41e330ef4b1",
+                "reference": "9ee45debb39abe8b56c581c6f2d3e41e330ef4b1",
                 "shasum": ""
             },
             "require": {
@@ -8161,9 +8163,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Masterminds/html5-php/issues",
-                "source": "https://github.com/Masterminds/html5-php/tree/2.12.0"
+                "source": "https://github.com/Masterminds/html5-php/tree/2.13.1"
             },
-            "time": "2026-10-25T08:57:58+00:00"
+            "time": "2026-12-28T12:11:48+00:00",
+            "published-time": "2026-12-28T12:12:40+00:00"
         },
         {
             "name": "mck89/peast",
@@ -17730,7 +17733,14 @@
             "time": "2025-11-17T20:03:58+00:00"
         }
     ],
-    "aliases": [],
+    "aliases": [
+        {
+            "package": "masterminds/html5",
+            "version": "2.13.1.0",
+            "alias": "2.12.1",
+            "alias_normalized": "2.12.1.0"
+        }
+    ],
     "minimum-stability": "dev",
     "stability-flags": {
         "drupal/json_form_widget": 20,
@@ -17741,5 +17751,5 @@
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

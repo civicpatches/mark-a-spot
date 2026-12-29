@@ -74,6 +74,7 @@
         "geocoder-php/nominatim-provider": "^5.8",
         "kevinquillen/recipe-generator": "^2.0",
         "markaspot/markaspot": "dev-11.9.x-dev",
+        "masterminds/html5": "2.13.1 as 2.12.1",
         "php-http/guzzle7-adapter": "^1.1",
         "vlucas/phpdotenv": "^5.5",
         "web-token/jwt-library": "^4.2",
