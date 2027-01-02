@@ -7986,12 +7986,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/civicpatches/markaspot.git",
-                "reference": "eb54a3cc97283cdbcd6254e032244c7101d51501"
+                "reference": "55b0b3518681b2c475a1efaac2e482142bffad6b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/civicpatches/markaspot/zipball/eb54a3cc97283cdbcd6254e032244c7101d51501",
-                "reference": "eb54a3cc97283cdbcd6254e032244c7101d51501",
+                "url": "https://api.github.com/repos/civicpatches/markaspot/zipball/55b0b3518681b2c475a1efaac2e482142bffad6b",
+                "reference": "55b0b3518681b2c475a1efaac2e482142bffad6b",
                 "shasum": ""
             },
             "require": {
@@ -8094,10 +8094,10 @@
             "homepage": "https://github.com/markaspot/markaspot.git",
             "support": {
                 "issues": "https://github.com/civicpatches/markaspot/issues",
-                "source": "https://github.com/civicpatches/markaspot/tree/11.9.280"
+                "source": "https://github.com/civicpatches/markaspot/tree/11.9.281"
             },
-            "time": "2026-12-28T21:53:28+00:00",
-            "published-time": "2026-12-28T21:53:35+00:00"
+            "time": "2027-01-01T16:10:26+00:00",
+            "published-time": "2027-01-01T16:10:47+00:00"
         },
         {
             "name": "masterminds/html5",
@@ -9564,16 +9564,16 @@
         },
         {
             "name": "phpmailer/phpmailer",
-            "version": "v7.4.1",
+            "version": "v7.5.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PHPMailer/PHPMailer.git",
-                "reference": "4ddb1d8485a4216f8a97beaf185361669c619dc2"
+                "reference": "8329e383f55ed60ac0b877fcc8d319ac0c7ceb44"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHPMailer/PHPMailer/zipball/4ddb1d8485a4216f8a97beaf185361669c619dc2",
-                "reference": "4ddb1d8485a4216f8a97beaf185361669c619dc2",
+                "url": "https://api.github.com/repos/PHPMailer/PHPMailer/zipball/8329e383f55ed60ac0b877fcc8d319ac0c7ceb44",
+                "reference": "8329e383f55ed60ac0b877fcc8d319ac0c7ceb44",
                 "shasum": ""
             },
             "require": {
@@ -9634,7 +9634,7 @@
             "description": "PHPMailer is a full-featured email creation and transfer class for PHP",
             "support": {
                 "issues": "https://github.com/PHPMailer/PHPMailer/issues",
-                "source": "https://github.com/PHPMailer/PHPMailer/tree/v7.4.1"
+                "source": "https://github.com/PHPMailer/PHPMailer/tree/v7.5.3"
             },
             "funding": [
                 {
@@ -9642,7 +9642,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-04T10:35:10+00:00"
+            "time": "2026-12-29T17:40:06+00:00",
+            "published-time": "2026-12-29T18:45:43+00:00"
         },
         {
             "name": "phpoption/phpoption",
